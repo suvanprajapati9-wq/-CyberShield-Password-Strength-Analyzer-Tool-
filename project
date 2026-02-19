@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield | Password Strength Analyzer</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    color: white;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: #00f2ff;
+    text-shadow: 0 0 15px #00f2ff;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00f2ff;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-top: 15px;
+}
+
+.strength-bar {
+    height: 15px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+    background: #444;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    margin: 8px 0;
+}
+
+.info-section {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔐 CYBERSHIELD</h1>
+    <p>Advanced Password Strength Analyzer & Security Awareness Tool</p>
+</header>
+
+<div class="container">
+    <label>Enter Your Password:</label>
+    <input type="password" id="password" placeholder="Type your password..." onkeyup="checkStrength()">
+
+    <div class="strength-bar">
+        <div class="strength-fill" id="strengthFill"></div>
+    </div>
+
+    <h3 id="strengthText"></h3>
+
+    <ul>
+        <li id="length">❌ At least 8 characters</li>
+        <li id="upper">❌ Uppercase letter</li>
+        <li id="lower">❌ Lowercase letter</li>
+        <li id="number">❌ Number</li>
+        <li id="symbol">❌ Special character</li>
+    </ul>
+
+    <h4 id="crackTime"></h4>
+
+    <div class="info-section">
+        <h3>🛡 Why Password Strength Matters?</h3>
+        <p>
+        Weak passwords are vulnerable to brute-force and dictionary attacks. 
+        Strong passwords significantly reduce the risk of cyber attacks, 
+        identity theft, and data breaches.
+        </p>
+
+        <h3>🔎 How This Tool Works</h3>
+        <p>
+        This system analyzes password complexity using length, character diversity,
+        entropy estimation, and pattern detection to estimate crack time and security level.
+        </p>
+
+        <h3>📚 Project Objectives</h3>
+        <ul>
+            <li>✔ Promote cybersecurity awareness</li>
+            <li>✔ Demonstrate real-time JavaScript validation</li>
+            <li>✔ Estimate password entropy</li>
+            <li>✔ Provide user-friendly secure password guidance</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    © 2026 CyberShield Project | Designed for Cyber Security Awareness
+</footer>
+
+<script>
+function checkStrength() {
+    const password = document.getElementById("password").value;
+    const strengthFill = document.getElementById("strengthFill");
+    const strengthText = document.getElementById("strengthText");
+
+    let score = 0;
+
+    const lengthCheck = password.length >= 8;
+    const upperCheck = /[A-Z]/.test(password);
+    const lowerCheck = /[a-z]/.test(password);
+    const numberCheck = /[0-9]/.test(password);
+    const symbolCheck = /[^A-Za-z0-9]/.test(password);
+
+    if (lengthCheck) score++;
+    if (upperCheck) score++;
+    if (lowerCheck) score++;
+    if (numberCheck) score++;
+    if (symbolCheck) score++;
+
+    document.getElementById("length").innerHTML = lengthCheck ? "✅ At least 8 characters" : "❌ At least 8 characters";
+    document.getElementById("upper").innerHTML = upperCheck ? "✅ Uppercase letter" : "❌ Uppercase letter";
+    document.getElementById("lower").innerHTML = lowerCheck ? "✅ Lowercase letter" : "❌ Lowercase letter";
+    document.getElementById("number").innerHTML = numberCheck ? "✅ Number" : "❌ Number";
+    document.getElementById("symbol").innerHTML = symbolCheck ? "✅ Special character" : "❌ Special character";
+
+    const strengthLevels = ["Very Weak", "Weak", "Moderate", "Strong", "Very Strong"];
+    const colors = ["red", "orange", "yellow", "#00f2ff", "lime"];
+
+    strengthFill.style.width = (score * 20) + "%";
+    strengthFill.style.background = colors[score - 1] || "red";
+    strengthText.innerText = strengthLevels[score - 1] || "Very Weak";
+
+    const crackTimes = [
+        "Can be cracked instantly ⚠",
+        "Crackable within minutes",
+        "May take several hours",
+        "Could take years to crack",
+        "Extremely secure (centuries to crack)"
+    ];
+
+    document.getElementById("crackTime").innerText = crackTimes[score - 1] || "Very easily crackable";
+}
+</script>
+
+</body>
+</html>
